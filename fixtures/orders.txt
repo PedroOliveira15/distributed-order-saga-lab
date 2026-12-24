@@ -1,0 +1,9 @@
+A100|{"type":"SUBMIT","orderId":"A100","quantity":2,"zone":"LOCAL"}
+B200|{"type":"SUBMIT","orderId":"B200","quantity":11,"zone":"LOCAL"}
+C300|{"type":"SUBMIT","orderId":"C300","quantity":5,"zone":"LOCAL"}
+D400|{"type":"SUBMIT","orderId":"D400","quantity":3,"zone":"REMOTE"}
+D400|{"type":"SUBMIT","orderId":"D400","quantity":3,"zone":"REMOTE"}
+D400|{"type":"SUBMIT","orderId":"D400","quantity":4,"zone":"REMOTE"}
+E500|{"type":"SUBMIT","orderId":"E500","quantity":0,"zone":"LOCAL"}
+F600|{"type":"CHARGED","orderId":"F600","quantity":1,"zone":"LOCAL"}
+G700|{"type":"SUBMIT","orderId":"other","quantity":1,"zone":"LOCAL"}

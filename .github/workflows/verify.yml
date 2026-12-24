@@ -1,0 +1,44 @@
+name: Order Saga CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Kotlin state machine and distributed order tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Temurin 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          verify-signature: true
+          cache: maven
+          cache-dependency-path: pom.xml
+          cache-jdk: false
+          cache-read-only: ${{ github.event_name != 'push' }}
+
+      - name: Test the saga and package the four service roles
+        run: mvn -B -ntp -C "-DfailIfNoTests=true" clean verify
+
+      - name: Verify compensation, restart and replay on Kafka and PostgreSQL
+        run: pwsh -NoProfile -NonInteractive -File ./scripts/verify.ps1 -SkipBuild
